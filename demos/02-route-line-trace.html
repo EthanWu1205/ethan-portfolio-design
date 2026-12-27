@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Route line trace</title>
+<style>
+*{margin:0;box-sizing:border-box}body{font-family:system-ui;background:#eaf4ff;color:#0b2a5b}
+.track{height:260vh}.stage{position:sticky;top:0;height:100vh;display:grid;place-items:center}
+svg{width:min(92vw,980px)}path{fill:none;stroke:#0b2a5b;stroke-width:5;stroke-linecap:round}
+.dot{fill:#ff7a1a}text{font:700 20px system-ui;fill:#0b2a5b}
+</style>
+<div class="track"><div class="stage">
+<svg viewBox="0 0 1000 520">
+ <path id="route" d="M80,420 C300,180 420,460 560,300 S820,120 920,180"/>
+ <circle class="dot" cx="80" cy="420" r="10"/><text x="52" y="462">Taiwan</text>
+ <circle class="dot" cx="560" cy="300" r="10"/><text x="492" y="348">Arizona</text>
+ <circle class="dot" cx="920" cy="180" r="12"/><text x="838" y="140">Berkeley</text>
+ <g id="plane"><path d="M-34 6 L-6 2 L6 -12 L14 -13 L10 0 L34 -3 Q52 -4 58 2 Q50 7 34 7 L12 8 L17 16 L9 17 L0 9 L-20 11 L-28 16 L-32 15 L-27 8 Z" fill="#fff" stroke="#0b2a5b" stroke-width="2"/></g>
+</svg></div></div>
+<script>
+const path=document.getElementById('route'),plane=document.getElementById('plane');
+const L=path.getTotalLength();
+path.style.strokeDasharray=L;
+function draw(){
+ const t=document.querySelector('.track');
+ const p=Math.min(1,scrollY/(t.offsetHeight-innerHeight));
+ path.style.strokeDashoffset=L*(1-p);           // line traces with scroll
+ const pt=path.getPointAtLength(L*p);            // plane rides the line
+ plane.setAttribute('transform',`translate(${pt.x},${pt.y})`);
+}
+addEventListener('scroll',draw,{passive:true});draw();
+</script>

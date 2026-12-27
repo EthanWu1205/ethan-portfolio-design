@@ -1,0 +1,40 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two-part split hero</title>
+<style>
+*{margin:0;box-sizing:border-box}body{font-family:system-ui;background:#0b2a5b}
+.track{height:220vh}.stage{position:sticky;top:0;height:100vh;overflow:hidden}
+.sky-top{position:absolute;inset:0;background:linear-gradient(#38a7e8,#8fd4ff);
+ clip-path:polygon(0 0,100% 0,100% 34%,72% 44%,40% 58%,0 71%)}
+.sky-bot{position:absolute;inset:0;background:linear-gradient(#0b2a5b,#123f86)}
+.word{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);
+ font:900 17vw/1 "Arial Narrow",Arial,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.solid{color:#fff;clip-path:polygon(0 0,100% 0,100% 34%,72% 44%,40% 58%,0 71%)}
+.outline{color:transparent;-webkit-text-stroke:3px #fff;
+ clip-path:polygon(0 71%,40% 58%,72% 44%,100% 34%,100% 100%,0 100%)}
+.tear{position:absolute;inset:0;width:100%;height:100%}
+.plane{position:absolute;width:min(34vw,340px);top:24%;left:8%;filter:drop-shadow(0 14px 22px #0005)}
+.hint{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:#fff}
+</style>
+<div class="track"><div class="stage" id="s">
+ <div class="sky-bot"></div>
+ <div class="word outline" id="wo">BERKELEY</div>
+ <svg class="plane" id="pl" viewBox="0 0 240 80" aria-hidden="true"><path d="M8 52 L70 44 L96 14 L112 12 L104 40 L168 34 Q214 30 232 42 Q214 52 168 52 L108 54 L118 72 L102 74 L84 56 L40 60 L22 70 L14 68 L24 56 Z" fill="#fff" stroke="#0b2a5b" stroke-width="2"/><circle cx="196" cy="42" r="3" fill="#0b2a5b"/><circle cx="182" cy="43" r="3" fill="#0b2a5b"/><circle cx="168" cy="44" r="3" fill="#0b2a5b"/></svg>
+ <div class="sky-top"></div>
+ <div class="word solid" id="ws">BERKELEY</div>
+ <svg class="tear" viewBox="0 0 100 100" preserveAspectRatio="none">
+  <polyline points="0,71 40,58 72,44 100,34" fill="none" stroke="#fff" stroke-width="1.2"/>
+ </svg>
+ <div class="hint">Scroll, halves counter-move, reverse on scroll up</div>
+</div></div>
+<script>
+const $=id=>document.getElementById(id);
+addEventListener('scroll',()=>{
+ const t=document.querySelector('.track');
+ const p=Math.min(1,scrollY/(t.offsetHeight-innerHeight));
+ // Identical geometry base; only the counter-move differs.
+ $('ws').style.transform=`translate(-50%,calc(-50% - ${p*90}px))`;
+ $('wo').style.transform=`translate(-50%,calc(-50% + ${p*90}px))`;
+ $('pl').style.transform=`translate(${p*62}vw,${-p*60}px) rotate(${-8+p*6}deg)`;
+},{passive:true});
+</script>
